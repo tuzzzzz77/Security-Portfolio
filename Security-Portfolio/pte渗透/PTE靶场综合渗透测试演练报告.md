@@ -65,7 +65,7 @@ nmap -sS -sV -p- 192.168.15.80
 
 **关键发现**：访问 80 端口 Web 站点，首页展示《关于 FTP 服务升级的通知》，明确写出 FTP 认证规则——**「个人用户使用手机号作为账号、身份证号码后 6 位作为密码」**。该信息泄露成为后续攻击链的起点。
 
-> ![2.png](<file:///E:/%E6%B5%8B%E8%AF%95/Security-Portfolio/pte%E6%B8%97%E9%80%8F/zp/%E5%AE%89%E8%BE%BE%E6%A0%B8%E9%85%B8%E6%A3%80%E6%B5%8B%E7%B3%BB%E7%BB%9F/2.png>)
+> ![2.png](zp/安达核酸检测系统/2.png)
 > 
 > 
 
@@ -96,9 +96,9 @@ Referer: http://192.168.15.80:59312/
 
 **修复建议**：服务端会话校验（登录态 + 权限判定），不得依赖 Referer 等客户端可控字段做访问控制。
 
-> ![3.png](<file:///E:/%E6%B5%8B%E8%AF%95/Security-Portfolio/pte%E6%B8%97%E9%80%8F/zp/%E5%AE%89%E8%BE%BE%E6%A0%B8%E9%85%B8%E6%A3%80%E6%B5%8B%E7%B3%BB%E7%BB%9F/3.png>)
+> ![3.png](zp/安达核酸检测系统/3.png)
 
-![4.png](<file:///E:/%E6%B5%8B%E8%AF%95/Security-Portfolio/pte%E6%B8%97%E9%80%8F/zp/%E5%AE%89%E8%BE%BE%E6%A0%B8%E9%85%B8%E6%A3%80%E6%B5%8B%E7%B3%BB%E7%BB%9F/4.png>)
+![4.png](zp/安达核酸检测系统/4.png)
 
 
 
@@ -126,7 +126,7 @@ Referer: http://192.168.15.80:59312/
 - 服务端对每次报告请求进行严格的身份与权限校验，禁止仅凭可预测标识访问；
 - 标识使用不可预测的随机值（如 UUID），并对越权访问行为做日志监控与告警。
 
-> ![5.png](<file:///E:/%E6%B5%8B%E8%AF%95/Security-Portfolio/pte%E6%B8%97%E9%80%8F/zp/%E5%AE%89%E8%BE%BE%E6%A0%B8%E9%85%B8%E6%A3%80%E6%B5%8B%E7%B3%BB%E7%BB%9F/5.png>)
+> ![5.png](zp/安达核酸检测系统/5.png)
 > 
 > 
 
@@ -154,8 +154,7 @@ Referer: http://192.168.15.80:59312/
 - 强制强密码策略，关键服务启用多因素认证；
 - 禁止在 FTP 等明文协议中存放凭据文件。
 
-> ![6.png](<file:///E:/%E6%B5%8B%E8%AF%95/Security-Portfolio/pte%E6%B8%97%E9%80%8F/zp/%E5%AE%89%E8%BE%BE%E6%A0%B8%E9%85%B8%E6%A3%80%E6%B5%8B%E7%B3%BB%E7%BB%9F/6.png>)
-> 
+> ![6.png](zp/安达核酸检测系统/6.png)
 > 
 
 ---
@@ -177,9 +176,8 @@ Referer: http://192.168.15.80:59312/
 
 **修复建议**：限制管理后台访问来源（IP 白名单 / VPN），修改默认路径，定期轮换数据库凭据。
 
-> ![7.png](<file:///E:/%E6%B5%8B%E8%AF%95/Security-Portfolio/pte%E6%B8%97%E9%80%8F/zp/%E5%AE%89%E8%BE%BE%E6%A0%B8%E9%85%B8%E6%A3%80%E6%B5%8B%E7%B3%BB%E7%BB%9F/7.png>)![8.png](<file:///E:/%E6%B5%8B%E8%AF%95/Security-Portfolio/pte%E6%B8%97%E9%80%8F/zp/%E5%AE%89%E8%BE%BE%E6%A0%B8%E9%85%B8%E6%A3%80%E6%B5%8B%E7%B3%BB%E7%BB%9F/8.png>)
-> 
-> 
+> ![7.png](zp/安达核酸检测系统/7.png)
+> ![8.png](zp/安达核酸检测系统/8.png)
 
 ### 漏洞 5：数据库写文件导致 Getshell（远程代码执行）
 
@@ -207,11 +205,9 @@ SELECT '<?php @eval($_POST["cmd"]);?>' INTO OUTFILE '/var/www/html/ant.php'
 - 数据库账户遵循最小权限原则，设置 `secure_file_priv` 限制导出目录，关闭 `FILE` 权限；
 - Web 目录禁止脚本写入；部署 WAF 与文件完整性监控。
 
-> ![9.png](<file:///E:/%E6%B5%8B%E8%AF%95/Security-Portfolio/pte%E6%B8%97%E9%80%8F/zp/%E5%AE%89%E8%BE%BE%E6%A0%B8%E9%85%B8%E6%A3%80%E6%B5%8B%E7%B3%BB%E7%BB%9F/9.png>)
+> ![9.png](zp/安达核酸检测系统/9.png)
 > 
-> ![10.png](<file:///E:/%E6%B5%8B%E8%AF%95/Security-Portfolio/pte%E6%B8%97%E9%80%8F/zp/%E5%AE%89%E8%BE%BE%E6%A0%B8%E9%85%B8%E6%A3%80%E6%B5%8B%E7%B3%BB%E7%BB%9F/10.png>)
-> 
-> 
+>![10.png](zp/安达核酸检测系统/10.png)
 
 ---
 
@@ -219,9 +215,7 @@ SELECT '<?php @eval($_POST["cmd"]);?>' INTO OUTFILE '/var/www/html/ant.php'
 
 蚁剑连接后为 apache 权限，无法直接读取 `/root`，由此进入本地权限提升阶段。
 
-> ![11.png](<file:///E:/%E6%B5%8B%E8%AF%95/Security-Portfolio/pte%E6%B8%97%E9%80%8F/zp/%E5%AE%89%E8%BE%BE%E6%A0%B8%E9%85%B8%E6%A3%80%E6%B5%8B%E7%B3%BB%E7%BB%9F/11.png>)
-> 
-> 
+> ![11.png](zp/安达核酸检测系统/11.png)
 
 ---
 
@@ -272,7 +266,7 @@ chmod 777 /app/agent2/agent2-daemon
 - 移除脚本中不必要的 `chmod 777 *` 危险操作；
 - 计划任务脚本仅允许 root 读写，并监控其被调用文件的完整性。
 
-> ![12.png](<file:///E:/%E6%B5%8B%E8%AF%95/Security-Portfolio/pte%E6%B8%97%E9%80%8F/zp/%E5%AE%89%E8%BE%BE%E6%A0%B8%E9%85%B8%E6%A3%80%E6%B5%8B%E7%B3%BB%E7%BB%9F/12.png>)
+>![12.png](zp/安达核酸检测系统/12.png)
 > 
 > 
 
